@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>StudyPlatform</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+    margin:0;
+    font-family:system-ui;
+    background:#020617;
+    color:#e5e7eb;
+    overflow:hidden;
+}
+
+/* BACKGROUND */
+.gridbg{
+    position:fixed; inset:0;
+    background:
+      linear-gradient(rgba(56,189,248,.07) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(56,189,248,.07) 1px,transparent 1px);
+    background-size:60px 60px;
+    transform:perspective(600px) rotateX(65deg);
+    transform-origin:top;
+    opacity:.2;
+    pointer-events:none;
+}
+
+/* INTRO */
+#intro{
+    position:fixed; inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:radial-gradient(circle at top,#020617,#000);
+    z-index:20;
+    transition:.8s;
+}
+#intro.hide{
+    opacity:0;
+    pointer-events:none;
+    transform:scale(2);
+}
+#logo{
+    font-size:4rem;
+    font-weight:900;
+    cursor:pointer;
+    text-shadow:0 0 30px #38bdf8;
+}
+
+/* LOGIN */
+#login{
+    position:fixed; inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#020617;
+    z-index:15;
+}
+.login-box{
+    background:#0f172a;
+    padding:2rem;
+    border-radius:16px;
+    border:1px solid #1e293b;
+    width:280px;
+}
+.login-box input{
+    width:100%;
+    margin:.6rem 0;
+    padding:.6rem;
+    background:#020617;
+    border:1px solid #1e293b;
+    color:white;
+}
+
+/* APP */
+#app{
+    display:flex;
+    height:100vh;
+}
+
+/* SIDEBAR */
+aside{
+    width:230px;
+    background:#020617;
+    border-right:1px solid #1e293b;
+    padding:1rem;
+}
+aside h3{color:#38bdf8}
+aside button{
+    width:100%;
+    margin:.4rem 0;
+    padding:.6rem;
+    background:#0f172a;
+    border:1px solid #1e293b;
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+/* MAIN */
+main{
+    flex:1;
+    padding:1.5rem;
+    overflow:auto;
+}
+
+/* DASHBOARD */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:1rem;
+}
+.card{
+    background:#0f172a;
+    border:1px solid #1e293b;
+    border-radius:16px;
+    padding:1rem;
+    cursor:pointer;
+    transition:.3s;
+}
+.card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 15px 30px rgba(56,189,248,.25);
+}
+.card p{
+    font-size:.85rem;
+    opacity:.8;
+}
+.progress{
+    height:8px;
+    background:#020617;
+    border-radius:6px;
+    overflow:hidden;
+    margin-top:.6rem;
+}
+.progress span{
+    display:block;
+    height:100%;
+    background:linear-gradient(90deg,#38bdf8,#22d3ee);
+}
+
+/* CONTENT */
+#content,#course{display:none}
+iframe{margin-top:.6rem}
+
+/* AI */
+#ai{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    width:280px;
+    background:#0f172a;
+    border:1px solid #1e293b;
+    border-radius:16px;
+    padding:1rem;
+}
+#ai input{
+    width:100%;
+    margin-top:.4rem;
+    padding:.4rem;
+    background:#020617;
+    border:1px solid #1e293b;
+    color:white;
+}
+#ai p{font-size:.85rem}
+</style>
+</head>
+
+<body>
+
+<div class="gridbg"></div>
+
+<!-- INTRO -->
+<div id="intro">
+    <div id="logo">🎓 StudyPlatform</div>
+</div>
+
+<!-- LOGIN -->
+<div id="login">
+    <div class="login-box">
+        <h3>Đăng nhập</h3>
+        <input id="username" placeholder="Tên của bạn">
+        <button onclick="doLogin()">Vào học</button>
+    </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+<aside>
+    <h3>MENU</h3>
+    <button onclick="showDash()">🏠 Dashboard</button>
+    <button onclick="showCourse()">🎓 Khóa học</button>
+    <button onclick="logout()">🚪 Đăng xuất</button>
+</aside>
+
+<main>
+
+<!-- DASHBOARD -->
+<div id="dashboard">
+    <h2>📚 Lộ trình học</h2>
+
+    <div class="grid">
+        <div class="card" onclick="openLesson('PLC Cơ bản','plc')">
+            🤖 PLC Cơ bản
+            <p>Ladder, I/O, Timer, Counter</p>
+            <div class="progress"><span style="width:60%"></span></div>
+        </div>
+
+        <div class="card" onclick="openLesson('PLC Nâng cao','plc_adv')">
+            ⚙️ PLC Nâng cao
+            <p>PID, Biến tần, HMI</p>
+            <div class="progress"><span style="width:35%"></span></div>
+        </div>
+
+        <div class="card" onclick="openLesson('Lập trình C','c_basic')">
+            💻 Lập trình C
+            <p>Biến, vòng lặp, hàm</p>
+            <div class="progress"><span style="width:50%"></span></div>
+        </div>
+
+        <div class="card" onclick="openLesson('C Embedded','c_embedded')">
+            🔌 C Embedded
+            <p>Pointer, Struct, Memory</p>
+            <div class="progress"><span style="width:25%"></span></div>
+        </div>
+
+        <div class="card" onclick="openLesson('Robot công nghiệp','robot')">
+            🦾 Robot công nghiệp
+            <p>Servo, Safety, Kinematics</p>
+            <div class="progress"><span style="width:20%"></span></div>
+        </div>
+
+        <div class="card" onclick="openLesson('AI Automation','ai')">
+            🧠 AI Automation
+            <p>Vision, Predictive</p>
+            <div class="progress"><span style="width:10%"></span></div>
+        </div>
+    </div>
+</div>
+
+<!-- CONTENT -->
+<div id="content">
+    <h2 id="lessonTitle"></h2>
+    <p id="lessonText"></p>
+
+    <h4>🎥 Video học tập</h4>
+    <iframe id="lessonVideo" width="100%" height="280"
+        style="border-radius:12px;border:1px solid #1e293b"
+        allowfullscreen></iframe>
+
+    <br>
+    <a id="lessonLink" target="_blank">
+        <button>🌐 Tài liệu nâng cao</button>
+    </a>
+
+    <br><br>
+    <button onclick="showDash()">⬅ Quay lại</button>
+</div>
+
+<!-- COURSE -->
+<div id="course">
+    <h2>🎓 Khóa học</h2>
+    <ul>
+        <li>PLC Cơ bản – FREE</li>
+        <li>PLC Nâng cao – 299.000đ</li>
+        <li>Robot công nghiệp – Premium</li>
+    </ul>
+</div>
+
+</main>
+</div>
+
+<!-- AI -->
+<div id="ai">
+    <h4>🤖 AI Tutor</h4>
+    <p id="aiReply">Hỏi mình về PLC, C, Robot…</p>
+    <input id="aiQ" placeholder="Bạn hỏi gì?">
+    <button onclick="askAI()">Hỏi</button>
+</div>
+
+<script>
+app.style.display="none";
+login.style.display="none";
+
+/* INTRO */
+logo.onclick=()=>{
+    intro.classList.add("hide");
+    setTimeout(checkLogin,800);
+};
+
+/* LOGIN */
+function checkLogin(){
+    localStorage.getItem("user") ? app.style.display="flex" : login.style.display="flex";
+}
+function doLogin(){
+    if(!username.value.trim()) return alert("Nhập tên nhé 😅");
+    localStorage.setItem("user",username.value);
+    login.style.display="none";
+    app.style.display="flex";
+}
+function logout(){
+    localStorage.clear();
+    location.reload();
+}
+
+/* NAV */
+function showDash(){
+    dashboard.style.display="block";
+    content.style.display="none";
+    course.style.display="none";
+}
+function showCourse(){
+    dashboard.style.display="none";
+    content.style.display="none";
+    course.style.display="block";
+}
+
+/* LESSON DATA */
+const lessons={
+    plc:{
+        text:"PLC cơ bản: Input/Output, Ladder, Timer, Counter.",
+        video:"https://www.youtube.com/embed/3GQm8JkJrFc",
+        link:"https://automationdirect.com"
+    },
+    plc_adv:{
+        text:"PLC nâng cao: PID, HMI, biến tần.",
+        video:"https://www.youtube.com/embed/0o4Yw2G1XnY",
+        link:"https://plcacademy.com"
+    },
+    c_basic:{
+        text:"C cơ bản: biến, điều kiện, vòng lặp, hàm.",
+        video:"https://www.youtube.com/embed/KJgsSFOSQv0",
+        link:"https://www.learn-c.org"
+    },
+    c_embedded:{
+        text:"C Embedded: pointer, struct, quản lý bộ nhớ.",
+        video:"https://www.youtube.com/embed/7B7uK6RrN1A",
+        link:"https://embedded.com"
+    },
+    robot:{
+        text:"Robot công nghiệp: servo, safety, lập trình robot.",
+        video:"https://www.youtube.com/embed/6F3x3S0P8vE",
+        link:"https://www.fanuc.eu"
+    },
+    ai:{
+        text:"AI trong tự động hóa: vision, dự đoán lỗi.",
+        video:"https://www.youtube.com/embed/ad79nYk2keg",
+        link:"https://www.tensorflow.org"
+    }
+};
+
+function openLesson(title,key){
+    lessonTitle.innerText=title;
+    lessonText.innerText=lessons[key].text;
+    lessonVideo.src=lessons[key].video;
+    lessonLink.href=lessons[key].link;
+
+    dashboard.style.display="none";
+    course.style.display="none";
+    content.style.display="block";
+}
+
+/* AI DEMO */
+function askAI(){
+    const q=aiQ.value.toLowerCase();
+    let a="Mình chưa hiểu 😅";
+    if(q.includes("plc")) a="PLC là bộ điều khiển logic trong tự động hóa.";
+    if(q.includes("c")) a="C rất quan trọng cho Embedded.";
+    if(q.includes("robot")) a="Robot giúp tự động hóa sản xuất.";
+    aiReply.innerText=a;
+}
+</script>
+
+</body>
+</html>
